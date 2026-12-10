@@ -1,0 +1,58 @@
+use college_db;
+
+SHOW tables;
+
+SELECT * FROM students;
+
+ALTER TABLE students
+ADD COLUMN city varchar(15);
+
+ALTER TABLE students
+ADD COLUMN course varchar(30);
+
+
+UPDATE students
+SET city='pune',course='Java'
+where id=1;
+
+INSERT INTO students(id,name,email,age,city,course) values 
+(2,'atul','atul@gmail.com',34,'mumbai','Python'),
+(3,'akshay','akshay@gmail.com',36,'mumbai','Java'),
+(4,'ajay','ajay@gmail.com',24,'Shirdi','DA'),
+(5,'akash','akash@gmail.com',37,'Delhi','Python');
+
+ALTER TABLE students
+ADD COLUMN mob varchar(20);
+
+UPDATE students
+SET mob = CASE
+    WHEN id = 1 THEN '9922346578'
+    WHEN id = 2 THEN '9927346578'
+    WHEN id = 3 THEN '9922349578'
+    WHEN id = 4 THEN '9922746578'
+    WHEN id = 5 THEN '9962746578'
+    ELSE NULL
+END;
+
+ALTER TABLE students
+MODIFY COLUMN course varchar(50);
+
+-- DROP COLUMN FROM TABLE
+ALTER TABLE students
+DROP COLUMN mob;
+
+
+SELECT * FROM students;
+
+ALTER TABLE students
+RENAME COLUMN age TO student_age;
+
+ALTER TABLE students
+RENAME COLUMN city TO stud_city;
+
+
+RENAME TABLE students TO students_detail;
+
+SELECT * FROM students_detail;
+
+RENAME TABLE students_detail TO students;

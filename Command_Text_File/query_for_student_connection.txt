@@ -1,0 +1,10 @@
+use college;
+SELECT * from students;
+
+INSERT INTO students values(4, 'Pratik', 'Nashik');
+
+-- Not able to accesss because of permission
+SELECT * from teachers;
+
+
+

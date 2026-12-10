@@ -1,0 +1,14 @@
+use college;
+
+select * from students;
+select * from teachers;
+select * from fees;
+
+INSERT INTO students values(5,'Atul','Shirdi');
+
+UPDATE students
+SET city='Mumbai'
+where id=1;
+
+DELETE FROM students
+WHERE id=1;
